@@ -156,4 +156,9 @@ if(t>3.1)hero.classList.add("ready");
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
 $("#ct").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const b=a.getBoundingClientRect(),p=document.createElement("span");p.className="pp";p.textContent="➤";p.style.left=b.left+b.width/2+"px";p.style.top=b.top+"px";document.body.append(p);setTimeout(()=>p.remove(),1400)});
+// always start from page 1
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+scrollTo(0,0);addEventListener("pageshow",()=>scrollTo({top:0,behavior:"instant"}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})});
 </script></body></html>
